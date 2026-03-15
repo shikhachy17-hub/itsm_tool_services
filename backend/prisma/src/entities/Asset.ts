@@ -1,27 +1,36 @@
+import { 
+  Entity, 
+  PrimaryGeneratedColumn, 
+  Column, 
+  ManyToOne, 
+  JoinColumn 
+} from "typeorm";
+import { User } from "./User.js";
+
 @Entity("assets")
 export class Asset {
   @PrimaryGeneratedColumn("uuid")
-  id: string;
+  id: string | undefined;
 
   @Column()
-  name: string;
+  name: string | undefined;
 
   @Column()
-  type: string;
+  type: string | undefined;
 
   @ManyToOne(() => User)
   @JoinColumn({ name: "owner_id" })
-  owner: User;
+  owner: User | undefined;
 
   @Column()
-  serial: string;
+  serial: string | undefined;
 
   @Column()
-  location: string;
+  location: string | undefined;
 
   @Column()
-  status: string;
+  status: string | undefined;
 
   @Column({ type: "date" })
-  warranty_end: Date;
+  warranty_end: Date | undefined;
 }

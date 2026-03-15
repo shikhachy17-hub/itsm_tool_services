@@ -1,21 +1,30 @@
+import { 
+  Entity, 
+  PrimaryGeneratedColumn, 
+  Column, 
+  ManyToOne, 
+  JoinColumn 
+} from "typeorm";
+import { User } from "./User.js";
+
 @Entity("knowledge_base")
 export class KnowledgeBase {
   @PrimaryGeneratedColumn("uuid")
-  id: string;
+  id: string | undefined;
 
   @Column()
-  title: string;
+  title: string | undefined;
 
   @Column("text")
-  content: string;
+  content: string | undefined;
 
   @Column("text", { array: true })
-  tags: string[];
+  tags: string[] | undefined;
 
   @ManyToOne(() => User)
   @JoinColumn({ name: "owner_id" })
-  owner: User;
+  owner: User | undefined;
 
   @Column({ default: false })
-  published: boolean;
+  published: boolean | undefined;
 }

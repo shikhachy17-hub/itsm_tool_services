@@ -1,8 +1,15 @@
+import { 
+  Entity, 
+  PrimaryGeneratedColumn, 
+  Column, 
+  ManyToOne, 
+  JoinColumn 
+} from "typeorm";
 @Entity("sla_rules")
 export class SLARule {
   @PrimaryGeneratedColumn("uuid")
-  id: string;
+  id: string | undefined;
 
   @Column()
-  name: string;
+  name: string | undefined;
 }

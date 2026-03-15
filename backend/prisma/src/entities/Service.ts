@@ -1,17 +1,24 @@
+import { 
+  Entity, 
+  PrimaryGeneratedColumn, 
+  Column, 
+  ManyToOne, 
+  JoinColumn 
+} from "typeorm";
 @Entity("services")
 export class Service {
   @PrimaryGeneratedColumn("uuid")
-  id: string;
+  id: string | undefined;
 
   @Column()
-  name: string;
+  name: string | undefined;
 
   @Column("text")
-  description: string;
+  description: string | undefined;
 
   @Column()
-  workflow_id: string;
+  workflow_id: string | undefined;
 
   @Column({ default: false })
-  approval_required: boolean;
+  approval_required: boolean | undefined;
 }
